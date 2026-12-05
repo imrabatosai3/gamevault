@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Discover PC games, browse releases and find official game information.">
+<title>GameVault — Discover your next game</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d11;--panel:#17171e;--panel2:#20202a;--line:#2c2c37;--pink:#f02c83;--muted:#a4a4b1;--white:#f8f7fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1180px;margin:auto;padding:0 24px}
+header{height:76px;background:#111116ed;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}.head{height:100%;display:flex;align-items:center;justify-content:space-between}.brand{font-size:23px;font-weight:900;letter-spacing:-1px}.brand span{color:var(--pink)}nav{display:flex;gap:25px;color:#d0cfda;font-size:13px}nav a:hover{color:var(--pink)}.actions{display:flex;gap:9px;align-items:center}.btn{border:0;border-radius:7px;padding:11px 16px;background:var(--pink);color:white;font-weight:700;font-size:13px}.btn.ghost{background:var(--panel2);border:1px solid var(--line)}.btn:hover{filter:brightness(1.12)}
+.hero{padding:76px 0 65px;background:linear-gradient(90deg,#0d0d11 0%,#0d0d11e8 47%,#0d0d1160 100%),url('https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1800') center/cover}.eyebrow{color:var(--pink);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(40px,6vw,68px);line-height:1.03;letter-spacing:-3px;max-width:650px;margin:14px 0}.hero h1 span{color:var(--pink)}.hero p{color:#c4c2cc;line-height:1.8;max-width:550px;font-size:14px}.hero-cta{display:flex;gap:10px;margin-top:25px}
+.stats{display:flex;gap:35px;margin-top:38px}.stat strong{display:block;font-size:20px}.stat small{color:var(--muted);font-size:11px}
+.section{padding:42px 0}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px}.section-head h2{font-size:21px;margin:0;letter-spacing:-.5px}.section-head p{color:var(--muted);font-size:12px;margin:7px 0 0}.accent{width:4px;height:25px;background:var(--pink);display:inline-block;margin-right:10px;vertical-align:middle;border-radius:5px}
+.toolbar{display:flex;gap:10px;margin-bottom:15px}.field{background:var(--panel);border:1px solid var(--line);color:white;border-radius:7px;padding:12px 14px;outline:none}.field:focus{border-color:var(--pink)}.search{flex:1;min-width:100px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}.chip{background:var(--panel);border:1px solid var(--line);color:#ccc;padding:8px 13px;border-radius:30px;font-size:11px}.chip.active,.chip:hover{background:var(--pink);border-color:var(--pink);color:white}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.game{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;transition:.2s}.game:hover{transform:translateY(-4px);border-color:#a72a65}.cover{height:175px;background:#24242c;position:relative;overflow:hidden}.cover img{width:100%;height:100%;object-fit:cover;transition:.4s}.game:hover .cover img{transform:scale(1.04)}.flag{position:absolute;top:12px;left:12px;background:#111d;color:#fff;border:1px solid #ffffff2b;border-radius:4px;padding:6px 8px;font-size:9px;font-weight:800;text-transform:uppercase}.gamebody{padding:15px}.meta{color:var(--pink);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px}.game h3{font-size:15px;margin:8px 0}.game p{color:var(--muted);font-size:11px;line-height:1.65;min-height:36px;margin:0 0 14px}.gamefoot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:10px}.link{color:white;font-weight:700}.link:hover{color:var(--pink)}.empty{color:var(--muted);padding:40px;text-align:center;border:1px dashed var(--line);border-radius:9px;grid-column:1/-1}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.feature{background:var(--panel);border:1px solid var(--line);padding:22px;border-radius:9px}.feature b{display:block;margin:10px 0;font-size:14px}.feature p{color:var(--muted);font-size:12px;line-height:1.7;margin:0}.icon{font-size:22px}
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:11px}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center}
+.modal{display:none;position:fixed;inset:0;background:#000c;z-index:20;padding:20px;overflow:auto}.modal.show{display:block}.dialog{max-width:650px;margin:5vh auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:23px}.dialogtop{display:flex;justify-content:space-between;align-items:center}.x{background:none;border:0;color:white;font-size:25px}.dialog img{width:100%;max-height:260px;object-fit:cover;border-radius:8px;margin:12px 0}.dialog p{color:var(--muted);font-size:13px;line-height:1.8}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.formgrid .full{grid-column:1/-1}.formgrid label{font-size:11px;color:var(--muted);display:grid;gap:6px}.formgrid input,.formgrid textarea,.formgrid select{width:100%}.formgrid textarea{min-height:95px;resize:vertical}.notice{color:#ff9ac5;font-size:12px;min-height:18px}
+.adminlist{display:grid;gap:8px;margin-top:18px}.adminitem{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--panel2);padding:10px;border-radius:6px;font-size:12px}.hidden{display:none!important}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.features{grid-template-columns:1fr}.hero{padding:60px 0}.head{flex-wrap:wrap}nav{display:none}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.cover{height:205px}.stats{gap:18px}.toolbar{flex-direction:column}.foot{align-items:flex-start;flex-direction:column}.formgrid{grid-template-columns:1fr}.formgrid .full{grid-column:auto}.hero h1{letter-spacing:-2px}}
+</style>
+</head>
+<body>
+<header><div class="wrap head">
+ <a class="brand" href="/">GAME<span>VAULT</span></a>
+ <nav><a href="#games">Browse games</a><a href="#features">Features</a><a href="#about">About</a></nav>
+ <div class="actions"><button class="btn ghost" id="accountBtn">Sign in</button><button class="btn" id="adminBtn">Admin</button></div>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+ <div class="eyebrow">The PC gaming discovery hub</div>
+ <h1>FIND YOUR NEXT <span>ADVENTURE.</span></h1>
+ <p>Explore a curated library of PC games. Browse genres, discover releases, and find official game pages and authorized download sources.</p>
+ <div class="hero-cta"><a class="btn" href="#games">Explore library ↗</a><a class="btn ghost" href="#about">About GameVault</a></div>
+ <div class="stats"><div class="stat"><strong id="gameCount">—</strong><small>GAMES LISTED</small></div><div class="stat"><strong>PC</strong><small>GAMING FOCUS</small></div><div class="stat"><strong>24/7</strong><small>DISCOVERY</small></div></div>
+</div></section>
+<section class="section wrap" id="games">
+ <div class="section-head"><div><h2><i class="accent"></i>Explore games</h2><p>Find a title from the GameVault catalog.</p></div><span class="eyebrow">GAME LIBRARY</span></div>
+ <div class="toolbar"><input class="field search" id="search" placeholder="Search by title, developer or description…"><select class="field" id="sort"><option value="featured">Featured first</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option><option value="newest">Recently added</option></select></div>
+ <div class="filters" id="filters"></div><div class="grid" id="gamesGrid"><div class="empty">Loading games…</div></div>
+</section>
+<section class="section wrap" id="features"><div class="section-head"><div><h2><i class="accent"></i>Built for discovery</h2><p>A clean home for your PC game catalog.</p></div></div>
+ <div class="features"><article class="feature"><div class="icon">⌕</div><b>Quick discovery</b><p>Search by title, developer, genre or description to find games faster.</p></article><article class="feature"><div class="icon">▣</div><b>Detailed listings</b><p>Each game has its own detail view with cover art, developer and official links.</p></article><article class="feature"><div class="icon">⚙</div><b>Admin management</b><p>Administrators can add, edit and remove catalog entries from the dashboard.</p></article></div>
+</section>
+<section class="section wrap" id="about"><div class="section-head"><div><h2><i class="accent"></i>About GameVault</h2><p>A community-friendly game discovery catalog.</p></div></div><p style="color:var(--muted);font-size:13px;line-height:1.9;max-width:760px">GameVault helps players discover PC games and find reliable information. Game pages link to publishers and authorized storefronts. Only upload artwork you own or have permission to use, and only list download files you are authorized to distribute.</p></section>
+</main>
+<footer><div class="wrap foot"><a class="brand" href="/">GAME<span>VAULT</span></a><span>© <span id="year"></span> GameVault. All rights reserved.</span><span>Independent game discovery catalog.</span></div></footer>
+
+<div class="modal" id="gameModal"><div class="dialog"><div class="dialogtop"><span class="eyebrow">GAME DETAILS</span><button class="x" data-close="gameModal">×</button></div><div id="gameDetail"></div></div></div>
+<div class="modal" id="authModal"><div class="dialog"><div class="dialogtop"><h2 id="authTitle">Sign in</h2><button class="x" data-close="authModal">×</button></div><form id="authForm" class="formgrid"><label class="full">Email<input class="field" type="email" name="email" required></label><label class="full">Password<input class="field" type="password" name="password" minlength="10" required></label><div class="full row"><button class="btn" type="submit">Continue</button><button class="btn ghost" type="button" id="toggleAuth">Create account</button></div><div class="notice full" id="authMsg"></div></form></div></div>
+<div class="modal" id="adminModal"><div class="dialog"><div class="dialogtop"><h2>Admin dashboard</h2><button class="x" data-close="adminModal">×</button></div><p>Manage the game catalog. Sign in with the administrator account configured on the server.</p><form id="gameForm" class="formgrid">
+<input type="hidden" name="id">
+<label>Game title<input class="field" name="title" required></label>
+<label>Category<select class="field" name="category"><option>Action</option><option>Adventure</option><option>Racing</option><option>RPG</option><option>Strategy</option><option>Simulation</option><option>Sports</option><option>Indie</option></select></label>
+<label>Developer<input class="field" name="developer"></label><label>Release date<input class="field" type="date" name="release_date"></label>
+<label class="full">Description<textarea class="field" name="description" required></textarea></label>
+<label class="full">Cover image URL (optional)<input class="field" name="cover" placeholder="https://…"></label>
+<label class="full">Or upload cover (JPG, PNG, WEBP, GIF; max 5MB)<input class="field" type="file" name="coverFile" accept="image/png,image/jpeg,image/webp,image/gif"></label>
+<label class="full">Official game website URL<input class="field" name="official_url" placeholder="https://…"></label>
+<label class="full">Authorized download URL (optional)<input class="field" name="download_url" placeholder="https://…"></label>
+<label class="full" style="display:flex;align-items:center;gap:8px"><input type="checkbox" name="featured"> Feature this game</label>
+<div class="full row"><button class="btn" type="submit">Save game</button><button class="btn ghost" type="button" id="resetGame">Clear form</button><button class="btn ghost" type="button" id="logoutBtn">Sign out</button></div><div class="notice full" id="adminMsg"></div></form>
+<div class="adminlist" id="adminList"></div>
+</div></div>
+<script>
+const $=s=>document.querySelector(s);
+let allGames=[],category="All",me=null,authMode="login";
+const escapeHTML=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeURL=s=>{try{let u=new URL(s,location.origin);return ["http:","https:"].includes(u.protocol)?u.href:"#"}catch{return "#"}};
+async function api(url,options={}){const r=await fetch(url,{...options,headers:{...(options.body instanceof FormData?{}:{"Content-Type":"application/json"}),...(options.headers||{})}});let d={};try{d=await r.json()}catch{}if(!r.ok)throw Error(d.error||"Request failed");return d}
+function open(id){$("#"+id).classList.add("show")}function close(id){$("#"+id).classList.remove("show")}
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>close(b.dataset.close));
+document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("show")}));
+function categories(){let cats=["All",...new Set(allGames.map(g=>g.category).filter(Boolean))];$("#filters").innerHTML=cats.map(c=>`<button class="chip ${category===c?"active":""}" data-cat="${escapeHTML(c)}">${escapeHTML(c)}</button>`).join("");$("#filters").querySelectorAll("button").forEach(b=>b.onclick=()=>{category=b.dataset.cat;categories();render()})}
+function render(){let q=$("#search").value.toLowerCase(),sort=$("#sort").value;let list=allGames.filter(g=>(category==="All"||g.category===category)&&[g.title,g.developer,g.description].join(" ").toLowerCase().includes(q));if(sort==="az")list.sort((a,b)=>a.title.localeCompare(b.title));if(sort==="za")list.sort((a,b)=>b.title.localeCompare(a.title));if(sort==="newest")list.reverse();$("#gameCount").textContent=allGames.length;$("#gamesGrid").innerHTML=list.length?list.map(g=>`<article class="game"><div class="cover"><img src="${escapeHTML(safeURL(g.cover))}" alt="${escapeHTML(g.title)}" loading="lazy" onerror="this.style.opacity='.15'">${g.featured?'<span class="flag">Featured</span>':""}</div><div class="gamebody"><div class="meta">${escapeHTML(g.category)}</div><h3>${escapeHTML(g.title)}</h3><p>${escapeHTML(g.description.slice(0,110))}${g.description.length>110?"…":""}</p><div class="gamefoot"><span>${escapeHTML(g.developer||"PC Game")}</span><a class="link" href="#" data-game="${g.id}">VIEW DETAILS ↗</a></div></div></article>`).join(""):'<div class="empty">No games match your search.</div>';$("#gamesGrid").querySelectorAll("[data-game]").forEach(a=>a.onclick=e=>{e.preventDefault();details(Number(a.dataset.game))})}
+async function load(){try{allGames=await api("/api/games");categories();render()}catch(e){$("#gamesGrid").innerHTML=`<div class="empty">${escapeHTML(e.message)}</div>`}}
+function details(id){let g=allGames.find(x=>x.id===id);if(!g)return;$("#gameDetail").innerHTML=`<img src="${escapeHTML(safeURL(g.cover))}" alt="${escapeHTML(g.title)}"><div class="meta">${escapeHTML(g.category)}</div><h2>${escapeHTML(g.title)}</h2><p>${escapeHTML(g.description)}</p><p><b>Developer:</b> ${escapeHTML(g.developer||"Not listed")}<br><b>Release date:</b> ${escapeHTML(g.release_date||"Not listed")}</p><div class="row">${g.official_url?`<a class="btn" href="${escapeHTML(safeURL(g.official_url))}" target="_blank" rel="noopener">Official website ↗</a>`:""}${g.download_url?`<a class="btn ghost" href="${escapeHTML(safeURL(g.download_url))}" target="_blank" rel="noopener">Authorized download ↗</a>`:""}</div>`;open("gameModal")}
+async function refreshMe(){let d=await api("/api/me");me=d.user;$("#accountBtn").textContent=me?me.email:"Sign in";$("#adminBtn").textContent=me?.role==="admin"?"Dashboard":"Admin"}
+$("#accountBtn").onclick=()=>{authMode="login";$("#authTitle").textContent="Sign in";$("#toggleAuth").textContent="Create account";$("#authMsg").textContent="";open("authModal")};
+$("#toggleAuth").onclick=()=>{authMode=authMode==="login"?"register":"login";$("#authTitle").textContent=authMode==="login"?"Sign in":"Create account";$("#toggleAuth").textContent=authMode==="login"?"Create account":"I already have an account";$("#authMsg").textContent=""};
+$("#authForm").onsubmit=async e=>{e.preventDefault();let f=new FormData(e.target);try{await api("/api/"+authMode,{method:"POST",body:JSON.stringify(Object.fromEntries(f))});await refreshMe();close("authModal");}catch(err){$("#authMsg").textContent=err.message}};
+$("#adminBtn").onclick=async()=>{try{await refreshMe();if(!me){$("#accountBtn").click();$("#authMsg").textContent="Sign in with your administrator account.";return}if(me.role!=="admin"){alert("This account does not have administrator permissions.");return}await adminList();open("adminModal")}catch(e){alert(e.message)}};
+async function adminList(){let games=await api("/api/games");$("#adminList").innerHTML=games.map(g=>`<div class="adminitem"><span>${escapeHTML(g.title)} · ${escapeHTML(g.category)}</span><span><button class="chip" data-edit="${g.id}">Edit</button> <button class="chip" data-delete="${g.id}">Delete</button></span></div>`).join("");$("#adminList").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editGame(Number(b.dataset.edit)));$("#adminList").querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>deleteGame(Number(b.dataset.delete)))}
+function resetForm(){let f=$("#gameForm");f.reset();f.elements.id.value="";$("#adminMsg").textContent=""}
+$("#resetGame").onclick=resetForm;
+function editGame(id){let g=allGames.find(x=>x.id===id);if(!g)return;let f=$("#gameForm");["title","category","developer","release_date","description","cover","official_url","download_url"].forEach(k=>{if(f.elements[k])f.elements[k].value=g[k]||""});f.elements.id.value=id;f.elements.featured.checked=!!g.featured;$("#adminMsg").textContent="Editing "+g.title;window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"})}
+async function deleteGame(id){if(!confirm("Delete this game from the catalog?"))return;try{await api("/api/admin/games/"+id,{method:"DELETE"});await load();await adminList()}catch(e){$("#adminMsg").textContent=e.message}}
+$("#gameForm").onsubmit=async e=>{e.preventDefault();let f=e.target,fd=new FormData();["title","category","developer","release_date","description","cover","official_url","download_url"].forEach(k=>fd.append(k,f.elements[k].value));fd.append("featured",f.elements.featured.checked?"1":"0");if(f.elements.coverFile.files[0])fd.append("cover",f.elements.coverFile.files[0]);let id=f.elements.id.value;try{await api(id?"/api/admin/games/"+id:"/api/admin/games",{method:id?"PUT":"POST",body:id?JSON.stringify(Object.fromEntries(fd)):fd});$("#adminMsg").textContent="Game saved successfully.";resetForm();await load();await adminList()}catch(err){$("#adminMsg").textContent=err.message}};
+$("#logoutBtn").onclick=async()=>{await api("/api/logout",{method:"POST"});await refreshMe();close("adminModal")};
+$("#search").oninput=render;$("#sort").onchange=render;$("#year").textContent=new Date().getFullYear();
+refreshMe().catch(()=>{});load();
+</script>
+</body></html>
